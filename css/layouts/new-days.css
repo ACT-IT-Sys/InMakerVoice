@@ -323,7 +323,7 @@
 
 /* --- 5. Totals Block --- */
 [data-layout="new-days"] [data-zone="total"] {
-  background: #547bb9;
+  /* background: #547bb9; */
   display: grid;
   grid-template-columns: 1fr auto;
   justify-self: end;

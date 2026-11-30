@@ -210,7 +210,7 @@ window.InvoiceConfig = {
       sections: { jatuhTempo: false, berlakuHingga: true, transfer: true },
     },
   },
-  defaultLayoutId: "modern-plus",
+  defaultLayoutId: "new-days",
   docOrder: [
     "brand",
     "title",
