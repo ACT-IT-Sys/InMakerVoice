@@ -101,6 +101,7 @@
     Invoice.signatures.seed();
     applyDefaults();
     applyVisibility();
+    Invoice.watermark?.apply();
     Invoice.table.reformat();
     Invoice.table.applyRateTaxToggle();
   };
@@ -140,6 +141,7 @@
     { key: "companyContact", label: "Company contact" },
     { key: "terbilang", label: "Terbilang" },
     { key: "transfer", label: "Transfer / Terms" },
+    { key: "watermark", label: "Watermark (logo)" },
     ...cfg.signatureFields.map((f) => ({ key: f.section, label: f.key })),
   ];
   const renderPanel = () => {
@@ -173,7 +175,10 @@
   // ----- logo -----
   const logoPreview = byId("logoPreview");
   const logoFile = byId("logoFile");
-  const applyLogo = () => (logoPreview.src = logoSelect.value);
+  const applyLogo = () => {
+    logoPreview.src = logoSelect.value;
+    Invoice.watermark?.apply();
+  };
   const pickLogo = () => logoFile.click();
   const loadLogo = () => {
     const f = logoFile.files[0];

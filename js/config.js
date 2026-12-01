@@ -23,6 +23,20 @@ window.InvoiceConfig = {
   taxSuffix: "%",
   dateFormat: "long",
   autosizeFields: ["terbilangField", "transferDetails"],
+  // Watermark = the current (or uploaded) logo drawn faintly behind the sheet. Toggle: Fields panel ("watermark").
+  // Any layout / mode can override these keys (layout.watermark, layout.modes.<mode>.watermark).
+  //   width, height : box size; number = px, string = any CSS length ("60%"). The logo keeps its aspect ratio inside.
+  //   x, y          : CENTER of the box; number = % of the sheet, string = any CSS length ("12cm").
+  //   opacity       : 0 (invisible) .. 1 (solid)
+  //   grayscale     : 0 (original colors) .. 1 (fully gray); in-between = washed-out color
+  watermark: {
+    width: 460,
+    height: 460,
+    x: 50,
+    y: 50,
+    opacity: 0.08,
+    grayscale: 1,
+  },
   exports: { print: true, pdf: false, doc: false, xlsx: false },
   sections: {
     logo: true,
@@ -49,6 +63,7 @@ window.InvoiceConfig = {
     signatureParty: false,
     signatureName: true,
     signatureRole: false,
+    watermark: true,
   },
   labels: {
     title: "INVOICE",
@@ -95,6 +110,7 @@ window.InvoiceConfig = {
     unit: "Cntr.",
     rate: "0",
     tax: "%",
+    amount: "0",
     transfer: "Masukkan detail instruksi transfer bank di sini...",
     signatureLead: "{city}, {date}",
     signatureParty: "Nama Perusahaan",
@@ -181,6 +197,7 @@ window.InvoiceConfig = {
     ".unit-input": "unit",
     ".rate-input": "rate",
     ".tax-input": "tax",
+    ".amount-input": "amount",
   },
   modes: {
     invoice: {

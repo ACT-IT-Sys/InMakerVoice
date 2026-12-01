@@ -478,3 +478,26 @@ textarea {
   padding: inherit;
 }
 /* END PATRA */
+
+/* ===== Watermark: the logo, faint, behind the content ===== */
+.invoice-container {
+  position: relative;
+  isolation: isolate; /* own stacking context, so z-index:-1 sits above the sheet background but below content */
+}
+.watermark {
+  position: absolute;
+  left: var(--wm-x, 50%);
+  top: var(--wm-y, 50%);
+  z-index: -1;
+  width: var(--wm-w, 360px);
+  height: var(--wm-h, 360px);
+  transform: translate(-50%, -50%);
+  object-fit: contain;
+  opacity: var(--wm-opacity, 0.08);
+  filter: grayscale(var(--wm-gray, 1));
+  pointer-events: none;
+  user-select: none;
+}
+.watermark.is-broken {
+  visibility: hidden; /* missing logo file: show nothing rather than a broken-image icon */
+}
