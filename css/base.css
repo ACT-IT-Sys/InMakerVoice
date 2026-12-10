@@ -488,12 +488,13 @@ textarea {
   position: absolute;
   left: var(--wm-x, 50%);
   top: var(--wm-y, 50%);
-  z-index: -1;
-  width: var(--wm-w, 360px);
-  height: var(--wm-h, 360px);
+  /* z-index: -1; */
+  z-index: 999;
+  width: var(--wm-w, 520px);
+  height: var(--wm-h, 520px);
   transform: translate(-50%, -50%);
   object-fit: contain;
-  opacity: var(--wm-opacity, 0.08);
+  opacity: var(--wm-opacity, 0.15);
   filter: grayscale(var(--wm-gray, 1));
   pointer-events: none;
   user-select: none;

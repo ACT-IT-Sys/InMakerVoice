@@ -30,11 +30,11 @@ window.InvoiceConfig = {
   //   opacity       : 0 (invisible) .. 1 (solid)
   //   grayscale     : 0 (original colors) .. 1 (fully gray); in-between = washed-out color
   watermark: {
-    width: 460,
-    height: 460,
+    width: 620,
+    height: 620,
     x: 50,
     y: 50,
-    opacity: 0.08,
+    opacity: 0.15,
     grayscale: 1,
   },
   exports: { print: true, pdf: false, doc: false, xlsx: false },
