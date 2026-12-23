@@ -53,6 +53,15 @@ body.exporting ::placeholder {
     color: transparent;
   }
   @media print {
+    /* text-align: center; */
+    #invoiceSheet > div:nth-child(1) {
+      height: auto;
+      /* text-align: center; */
+      transform: translateX(-50%);
+      width: 100%;
+      scale: 1.6;
+      padding-left: 225%;
+    }
     /* Firefox */
     * {
       scrollbar-width: none;
